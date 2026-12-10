@@ -12,9 +12,11 @@ export const slugify = (text: string) => {
   return cleaned.split("-").filter(Boolean).join("-");
 };
 
-/** Encodes an id as one path segment, leaving ':' readable (USGS:03081500, not USGS%3A03081500). */
-export const encodeIdSegment = (id: string | number) =>
-  encodeURIComponent(String(id)).replace(/%3A/gi, ":");
+/**
+ * Encodes an id as one path segment. ':' stays escaped (USGS%3A03081500) because
+ * Cloudflare answers a raw ':' with a redirect to the escaped form.
+ */
+export const encodeIdSegment = (id: string | number) => encodeURIComponent(String(id));
 
 export interface PageTarget {
   id: string | number;
@@ -23,7 +25,7 @@ export interface PageTarget {
   isGauge?: boolean;
 }
 
-/** The canonical path of a river or gauge page, e.g. /gauge/USGS:03081500/cheat-river-near-parsons-wv. */
+/** The canonical path of a river or gauge page, e.g. /gauge/USGS%3A03081500/cheat-river-near-parsons-wv. */
 export const riverPagePath = ({ id, name, section, isGauge }: PageTarget) => {
   const slug = [slugify(name), slugify(section ?? "")].filter(Boolean).join("-");
   const base = `/${isGauge ? "gauge" : "river"}/${encodeIdSegment(id)}`;

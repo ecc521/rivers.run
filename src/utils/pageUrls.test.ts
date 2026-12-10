@@ -5,9 +5,9 @@ import { buildRiverCanonical } from "./seo";
 import type { RiverData } from "../types/River";
 
 describe("riverPagePath", () => {
-  it("builds a gauge path with the section in the slug and a readable id", () => {
+  it("builds a gauge path with the section in the slug", () => {
     expect(riverPagePath({ id: "USGS:03081500", name: "Youghiogheny River", section: "At Ohiopyle, PA", isGauge: true }))
-      .toBe("/gauge/USGS:03081500/youghiogheny-river-at-ohiopyle-pa");
+      .toBe("/gauge/USGS%3A03081500/youghiogheny-river-at-ohiopyle-pa");
   });
 
   it("builds a river path", () => {
@@ -21,7 +21,7 @@ describe("riverPagePath", () => {
   });
 
   it("escapes characters that would break the path", () => {
-    expect(encodeIdSegment("USACE:NWP.FRN.Lake")).toBe("USACE:NWP.FRN.Lake");
+    expect(encodeIdSegment("USACE:NWP.FRN.Lake")).toBe("USACE%3ANWP.FRN.Lake");
     expect(encodeIdSegment("a/b c")).toBe("a%2Fb%20c");
   });
 });
@@ -29,7 +29,7 @@ describe("riverPagePath", () => {
 describe("canonical, share and in-app URLs agree", () => {
   it("uses the same address for a gauge everywhere", () => {
     const gauge = { id: "EC:02KF005", name: "Ottawa River", section: "At Britannia", isGauge: true } as unknown as RiverData;
-    const expected = "https://rivers.run/gauge/EC:02KF005/ottawa-river-at-britannia";
+    const expected = "https://rivers.run/gauge/EC%3A02KF005/ottawa-river-at-britannia";
     expect(buildRiverCanonical(gauge)).toBe(expected);
     expect(getRiverShareUrl(gauge)).toBe(expected);
   });

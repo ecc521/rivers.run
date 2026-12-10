@@ -107,10 +107,9 @@ describe('Sitemap Generation Engine', () => {
         expect(xml).toContain('<loc>https://rivers.run/river/gauge-river/ohiopyle-gauge</loc>');
 
         // Verify Standalone Gauges (0.4)
-        // Same address the gauge page declares as canonical: section included, ':' unescaped.
-        expect(xml).toContain('<loc>https://rivers.run/gauge/USGS:03081500/youghiogheny-river-at-ohiopyle-pa</loc>');
-        expect(xml).toContain('<loc>https://rivers.run/gauge/UK:1234/thames-at-london</loc>');
-        expect(xml).not.toContain('%3A');
+        // Same address the gauge page declares as canonical, section included.
+        expect(xml).toContain('<loc>https://rivers.run/gauge/USGS%3A03081500/youghiogheny-river-at-ohiopyle-pa</loc>');
+        expect(xml).toContain('<loc>https://rivers.run/gauge/UK%3A1234/thames-at-london</loc>');
         expect(xml).toContain('<priority>0.4</priority>');
 
         // Verify Playlists (0.5)
