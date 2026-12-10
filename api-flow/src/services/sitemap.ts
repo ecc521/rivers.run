@@ -1,18 +1,13 @@
 import type { Env } from "../index";
 import { logToD1 } from "../utils/logger";
+import { SITE_URL, riverPagePath, listPagePath } from "../../../src/utils/pageUrls";
 
-function slugify(text: string) {
-  if (!text) return '';
-  const cleaned = text.toString().toLowerCase()
-    .replace(/\s+/g, '-')
-    .replace(/[^\w-]+/g, '');
-  return cleaned.split('-').filter(Boolean).join('-');
-}
+const xmlEscape = (s: string) =>
+    s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/'/g, "&apos;").replace(/"/g, "&quot;");
 
 export async function generateSitemap(env: Env, registryMetadata: Record<string, any>) {
     console.log("Generating Sitemap with streams...");
     try {
-        const SITE_URL = 'https://rivers.run';
         const date = new Date().toISOString().split('T')[0];
 
         // 1. Fetch D1 data
@@ -37,23 +32,20 @@ export async function generateSitemap(env: Env, registryMetadata: Record<string,
 
         // Curated Rivers (Priority 0.7)
         for (const river of curatedRivers) {
-            let slug = slugify(river.name);
-            if (river.section) slug += '-' + slugify(river.section);
-            const prefix = '/river'; // Records in 'rivers' table are curated rivers
-            xml += `  <url>\n    <loc>${SITE_URL}${prefix}/${encodeURIComponent(river.id)}/${slug}</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
+            const loc = xmlEscape(SITE_URL + riverPagePath(river));
+            xml += `  <url>\n    <loc>${loc}</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.7</priority>\n  </url>\n`;
         }
 
         // Standalone Gauges (Priority 0.4)
         for (const [fullId, meta] of Object.entries(registryMetadata)) {
             if (curatedRiverIdsSet.has(fullId)) continue; 
-            const slug = slugify(meta.name || fullId);
-            xml += `  <url>\n    <loc>${SITE_URL}/gauge/${encodeURIComponent(fullId)}/${slug}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.4</priority>\n  </url>\n`;
+            const loc = xmlEscape(SITE_URL + riverPagePath({ id: fullId, name: meta.name || fullId, section: meta.section, isGauge: true }));
+            xml += `  <url>\n    <loc>${loc}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>0.4</priority>\n  </url>\n`;
         }
 
         // Public Lists (Priority 0.5)
         for (const list of lists) {
-            const slug = slugify(list.title);
-            xml += `  <url>\n    <loc>${SITE_URL}/lists/${list.id}/${slug}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>\n`;
+            xml += `  <url>\n    <loc>${xmlEscape(SITE_URL + listPagePath(list))}</loc>\n    <changefreq>weekly</changefreq>\n    <priority>0.5</priority>\n  </url>\n`;
         }
 
         xml += `</urlset>`;

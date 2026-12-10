@@ -20,6 +20,7 @@ import type { AdvancedSearchQuery } from "../utils/SearchFilters";
 import { useModal } from "../context/ModalContext";
 import { useAuth } from "../context/AuthContext";
 import { getRiverShareUrl } from "../utils/url";
+import { riverPagePath } from "../utils/pageUrls";
 import { fetchAPI } from "../services/api";
 import { persistentStorage } from "../utils/persistentStorage";
 
@@ -1301,7 +1302,7 @@ export const SharedMap: React.FC<SharedMapProps> = ({
                                                 onClick={(e) => {
                                                     e.preventDefault();
                                                     e.stopPropagation();
-                                                    navigate(`/river/${thePopupData!.river.id}`, { replace: true, state: { clickedLat: thePopupData!.lat, clickedLon: thePopupData!.lon } });
+                                                    navigate(riverPagePath(thePopupData!.river), { replace: true, state: { clickedLat: thePopupData!.lat, clickedLon: thePopupData!.lon } });
                                                 }}
                                                 style={{
                                                     display: "inline-block",

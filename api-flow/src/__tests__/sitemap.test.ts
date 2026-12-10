@@ -86,7 +86,7 @@ describe('Sitemap Generation Engine', () => {
             { id: 'list1', title: 'My Favorites Bucket' }
         ];
         const registryData = {
-            'USGS:03081500': { id: 'USGS:03081500', name: 'Yough River at Ohiopyle' },
+            'USGS:03081500': { id: 'USGS:03081500', name: 'Youghiogheny River', section: 'At Ohiopyle, PA' },
             'UK:1234': { id: 'UK:1234', name: 'Thames at London' }
         };
 
@@ -107,8 +107,10 @@ describe('Sitemap Generation Engine', () => {
         expect(xml).toContain('<loc>https://rivers.run/river/gauge-river/ohiopyle-gauge</loc>');
 
         // Verify Standalone Gauges (0.4)
-        expect(xml).toContain('<loc>https://rivers.run/gauge/USGS%3A03081500/yough-river-at-ohiopyle</loc>');
-        expect(xml).toContain('<loc>https://rivers.run/gauge/UK%3A1234/thames-at-london</loc>');
+        // Same address the gauge page declares as canonical: section included, ':' unescaped.
+        expect(xml).toContain('<loc>https://rivers.run/gauge/USGS:03081500/youghiogheny-river-at-ohiopyle-pa</loc>');
+        expect(xml).toContain('<loc>https://rivers.run/gauge/UK:1234/thames-at-london</loc>');
+        expect(xml).not.toContain('%3A');
         expect(xml).toContain('<priority>0.4</priority>');
 
         // Verify Playlists (0.5)

@@ -10,6 +10,7 @@ import { useSettings } from "../context/SettingsContext";
 import { useModal } from "../context/ModalContext";
 import { useAuth } from "../context/AuthContext";
 import { getRiverShareUrl } from "../utils/url";
+import { riverPagePath } from "../utils/pageUrls";
 import { fetchAPI } from "../services/api";
 import { Capacitor } from "@capacitor/core";
 import { calculateParsedThresholds } from "../utils/flowInfoCalculations";
@@ -20,6 +21,11 @@ import type { RiverData } from "../types/River";
 import { useTranslation } from "react-i18next";
 import { usaceSiblingId } from "../utils/usaceGauges";
 
+
+const decodePath = (path: string) => {
+  try { return decodeURIComponent(path); } catch { return path; }
+};
+const samePath = (a: string, b: string) => decodePath(a) === decodePath(b);
 
 const RiverPage: React.FC = () => {
   const { t } = useTranslation();
@@ -146,6 +152,13 @@ const RiverPage: React.FC = () => {
       </div>
     );
   };
+
+  // Old links, typos and links without a slug all land on the one canonical address.
+  const canonicalPath = river ? riverPagePath(river) : undefined;
+  useEffect(() => {
+    if (!canonicalPath || samePath(routeLocation.pathname, canonicalPath)) return;
+    navigate(`${canonicalPath}${routeLocation.search}${routeLocation.hash}`, { replace: true, state: routeLocation.state });
+  }, [canonicalPath, routeLocation.pathname, routeLocation.search, routeLocation.hash, routeLocation.state, navigate]);
 
   useSEO({
     title: river ? buildRiverTitle(river) : t("riverPage.riverNotFound"),
@@ -686,7 +699,7 @@ const RiverPage: React.FC = () => {
                   {nearby.map(other => (
                     <Link 
                       key={other.id} 
-                      to={`/river/${other.id}${routeLocation.search}`}
+                      to={`${riverPagePath(other)}${routeLocation.search}`}
                       style={{ 
                         display: "flex",
                         flexDirection: "column",

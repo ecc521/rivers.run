@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import type { RiverData } from "../types/River";
 import { getSkillAbbreviation, getSkillFull } from "../utils/skillTranslations";
 import { calculateColor, calculateTrend } from "../utils/flowInfoCalculations";
-import { slugify } from "../utils/url";
+import { riverPagePath } from "../utils/pageUrls";
 
 
 import { useLists } from "../context/ListsContext";
@@ -133,10 +133,7 @@ export const RiverItem: React.FC<RiverItemProps> = ({
          onClickOverride();
          return;
      }
-     let slug = slugify(river.name);
-     if (river.section) slug += '-' + slugify(river.section);
-     const prefix = river.isGauge ? '/gauge/' : '/river/';
-     navigate(`${prefix}${river.id}/${slug}${window.location.search}`);
+     navigate(`${riverPagePath(river)}${window.location.search}`);
   };
 
   const getTrendArrow = () => {
