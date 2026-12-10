@@ -315,5 +315,39 @@
     "max": "Max",
     "otherNearby": "Other nearby rivers",
     "mi": "mi"
+  },
+  "gaugeDetails": {
+    "normalHeading": "Compared to normal",
+    "normalSummary": "The latest reading, {{value}} at {{time}}, is",
+    "normalForDay": "for {{day}}.",
+    "verdict": {
+      "muchBelow": "much below normal",
+      "below": "below normal",
+      "normal": "normal",
+      "above": "above normal",
+      "muchAbove": "much above normal"
+    },
+    "rangeFlow": "Over {{years}} years of USGS records, the middle half of daily flows on {{day}} fell between {{low}} and {{high}}, with a median of {{median}}.",
+    "rangeStage": "Over {{years}} years of USGS records, the middle half of daily levels on {{day}} fell between {{low}} and {{high}}, with a median of {{median}}.",
+    "tableCaption": "Typical values for {{day}}",
+    "p10": "Low (10%)",
+    "p25": "25%",
+    "median": "Median",
+    "p75": "75%",
+    "p90": "High (90%)",
+    "aboutGauge": "About this gauge",
+    "aboutRiverGauge": "About the gauge: {{name}}",
+    "operator": "Operated by",
+    "usgsSite": "U.S. Geological Survey, site {{site}}",
+    "stationName": "Station name",
+    "location": "Location",
+    "watershed": "Watershed",
+    "watershedValue": "{{name}} (HUC {{code}})",
+    "drainageArea": "Drainage area",
+    "elevation": "Gauge elevation",
+    "elevationValue": "{{value}} above sea level",
+    "peak": "Highest recorded flow",
+    "peakValue": "{{value}} on {{date}} (annual peaks recorded for {{years}} years since {{first}})",
+    "source": "Source: U.S. Geological Survey. Typical values are percentiles of daily mean flow for each calendar day."
   }
 }

@@ -28,6 +28,7 @@ import { isHourlyCycle } from "./services/usgsIngest";
 import { writeUsgsHourlySnapshot } from "./services/modelSnapshot";
 import { FlowModel, FORECAST_CRON, MODEL_STORAGE_ORIGIN, NWS_USGS_KEY, handleModelStorage, readForecasts, readNwsUsgsMap, runForecastModel, syncNwsUsgsMap } from "./services/flowModel";
 import { handleEmailEvents } from "./services/emailEvents";
+import { getGaugeInfo, GaugeInfoUnavailable } from "./services/gaugeInfo";
 import { verifyUnsubscribeToken } from "./utils/unsubscribeToken";
 import { renderUnsubscribeConfirmation, renderUnsubscribeConfirmPrompt, renderUnsubscribeError, renderUnsubscribeServerError } from "./templates/unsubscribeConfirmation";
 
@@ -391,6 +392,39 @@ app.openapi(forecastRoute, async (c) => {
     }
     c.header("Cache-Control", "public, max-age=300");
     return c.json(out, 200);
+});
+
+const gaugeInfoRoute = createRoute({
+    middleware: [apiKeyFlowMiddleware],
+    method: 'get',
+    path: '/gauge-info',
+    summary: 'Gauge reference details',
+    description: 'USGS details for one gauge: county, drainage area, elevation, watershed, record annual peak, and percentiles (10th, 25th, 50th, 75th, 90th) of daily mean flow for each day of the year (stage where the site has no flow statistics). USGS gauges only. Refreshed from USGS every 90 days.',
+    request: {
+        query: z.object({
+            gauge: z.string().openapi({ param: { name: 'gauge', in: 'query', required: true }, example: 'USGS:03081500' }),
+        })
+    },
+    responses: {
+        200: { description: 'Gauge details', content: { 'application/json': { schema: GenericObjectSchema } } },
+        404: { description: 'No details for this gauge', content: { 'application/json': { schema: ErrorSchema } } },
+        503: { description: 'Details not fetched yet; try later', content: { 'application/json': { schema: ErrorSchema } } }
+    }
+});
+
+app.openapi(gaugeInfoRoute, async (c) => {
+    const id = normalizeGaugeId(c.req.valid('query').gauge);
+    if (!id.startsWith("USGS:")) return c.json({ error: "Details are available for USGS gauges only" }, 404);
+    try {
+        const info = await getGaugeInfo(id.slice(5), c.env);
+        c.header("Cache-Control", "public, max-age=86400, stale-while-revalidate=604800");
+        return c.json(info, 200);
+    } catch (e) {
+        if (!(e instanceof GaugeInfoUnavailable)) throw e;
+        c.header("Cache-Control", "no-store");
+        const budget = e.message.includes("budget");
+        return c.json({ error: e.message }, budget ? 503 : 404);
+    }
 });
 
 // Unauthenticated one-click unsubscribe target for List-Unsubscribe / List-Unsubscribe-Post

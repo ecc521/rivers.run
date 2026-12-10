@@ -315,5 +315,39 @@
     "max": "Max",
     "otherNearby": "Autres rivières à proximité",
     "mi": "mi"
+  },
+  "gaugeDetails": {
+    "normalHeading": "Comparaison avec la normale",
+    "normalSummary": "La dernière mesure, {{value}} le {{time}}, est",
+    "normalForDay": "pour le {{day}}.",
+    "verdict": {
+      "muchBelow": "très inférieure à la normale",
+      "below": "inférieure à la normale",
+      "normal": "normale",
+      "above": "supérieure à la normale",
+      "muchAbove": "très supérieure à la normale"
+    },
+    "rangeFlow": "Sur {{years}} ans de relevés de l'USGS, la moitié centrale des débits journaliers du {{day}} se situait entre {{low}} et {{high}}, avec une médiane de {{median}}.",
+    "rangeStage": "Sur {{years}} ans de relevés de l'USGS, la moitié centrale des niveaux journaliers du {{day}} se situait entre {{low}} et {{high}}, avec une médiane de {{median}}.",
+    "tableCaption": "Valeurs habituelles pour le {{day}}",
+    "p10": "Bas (10 %)",
+    "p25": "25 %",
+    "median": "Médiane",
+    "p75": "75 %",
+    "p90": "Haut (90 %)",
+    "aboutGauge": "À propos de cette station",
+    "aboutRiverGauge": "À propos de la station : {{name}}",
+    "operator": "Exploitée par",
+    "usgsSite": "U.S. Geological Survey, station {{site}}",
+    "stationName": "Nom de la station",
+    "location": "Emplacement",
+    "watershed": "Bassin versant",
+    "watershedValue": "{{name}} (HUC {{code}})",
+    "drainageArea": "Superficie du bassin",
+    "elevation": "Altitude de la station",
+    "elevationValue": "{{value}} au-dessus du niveau de la mer",
+    "peak": "Débit maximal enregistré",
+    "peakValue": "{{value}} le {{date}} (pointes annuelles enregistrées sur {{years}} ans depuis {{first}})",
+    "source": "Source : U.S. Geological Survey. Les valeurs habituelles sont des centiles du débit moyen journalier pour chaque jour de l'année."
   }
 }

@@ -2,6 +2,7 @@ import React, { useState, useMemo, useEffect } from "react";
 import { useParams, useNavigate, Link, useLocation } from "react-router-dom";
 import { useRivers } from "../hooks/useRivers";
 import { RiverExpansion } from "../components/RiverExpansion";
+import { GaugeDetails } from "../components/GaugeDetails";
 import { useSEO } from "../hooks/useSEO";
 import { buildRiverTitle, buildRiverDescription, buildRiverCanonical } from "../utils/seo";
 import { useDynamicFlow } from "../hooks/useDynamicFlow";
@@ -600,6 +601,8 @@ const RiverPage: React.FC = () => {
              }
              skipHydration={true}
           />
+
+          <GaugeDetails river={displayRiver || river} />
  
           {/* Internal Linking: Nearby Rivers */}
           {(() => {
